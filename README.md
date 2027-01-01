@@ -2,6 +2,8 @@
 
 [**Launch Tracker**](https://pazuzu216.github.io/Triumph-Tracker/) · [**Download Server ZIP**](https://github.com/pazuzu216/Triumph-Tracker/releases/download/v2.0.0/Triumph-Tracker-2.0-server.zip) · [Deployment guide](DEPLOYMENT.md) · [User manual](MANUAL.md) · [Release notes and checksums](https://github.com/pazuzu216/Triumph-Tracker/releases/tag/v2.0.0)
 
+**943 built-in Amiga instruments** from the original Triumph music collection. Browse the TR0 sample library by category, preview sounds and use them offline.
+
 ![Four-channel pattern editor playing the built-in demo](docs/classic.png)
 
 **Write Amiga MOD music in a browser.** Play samples on the computer keyboard or MIDI, edit a 64-row pattern, arrange a song and export a four-channel module. The editor, sample library and playback engine run locally. Install the PWA for offline sessions.
