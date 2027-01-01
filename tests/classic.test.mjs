@@ -328,6 +328,17 @@ test("Fourth octave editing is opt-in for physical keys, touch and MIDI",async t
     await p.waitForSelector('[data-do=octave]:text-is("Oct 3")');
 });
 
+test("Large line metrics cannot shift touch targets to adjacent rows",async t=>{
+    const p=await setup(t,true);
+    await p.addStyleTag({content:"#classic .line i{line-height:4em}"});
+    const cells=await p.locator(".line.active [data-channel] i:first-child").evaluateAll(items=>items.map(item=>{
+        const r=item.getBoundingClientRect(),row=item.closest(".line").getBoundingClientRect();
+        const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+        return {inside:r.top>=row.top && r.bottom<=row.bottom,hit:hit===item};
+    }));
+    assert.deepEqual(cells,Array(4).fill({inside:true,hit:true}));
+});
+
 test("Touch selects a channel, edits a note, deletes it and saves",async t=>{
     const p=await setup(t,true);
     assert.ok(await p.locator(".keys").isVisible());
