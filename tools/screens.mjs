@@ -11,6 +11,8 @@ const capture=async name=>{
     await p.waitForTimeout(350);
     await p.screenshot({path:"docs/"+name+".png"});
 };
+// Show the regular year-round logo even during the Christmas season.
+await p.clock.setFixedTime(new Date("2026-07-01T12:00:00Z"));
 await p.goto(server.resolvedUrls.local[0]);
 await click("[data-do=help]");
 await click("[data-do=demo]");
@@ -25,6 +27,9 @@ await click("#edit-ops .page-two");
 await click('#classic-tools button:text-is("Composer")');
 await capture("composer");
 await p.reload();
+await click("[data-do=help]");
+await click("[data-do=demo]");
+await p.waitForFunction(()=>Number(document.querySelector(".line.active")?.dataset.row)>8);
 for(const [i,name] of ["classic","soundtracker","noisetracker","startrekker"].entries()){
     if(!i)continue;
     await click("[data-do=setup]");

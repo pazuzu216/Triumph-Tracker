@@ -18,7 +18,7 @@ const manifest=Object.keys(files).find(x=>/^manifest-.*json$/.test(x));
 assert.equal(JSON.parse(files[manifest]).name,"Triumph Tracker "+label);
 assert.equal(JSON.parse(files["package.json"]).version,version);
 assert(files["index.html"].equals(files["latest.html"]));
-for(const key of ["ASSETS.md","THIRD-PARTY.md","license.txt","dev.html","skin/spritesheet_v6.png"])
+for(const key of ["NOTICE.txt","Foundation-LICENSE.md","Stability-Community-License.txt","ASSETS.md","THIRD-PARTY.md","license.txt","dev.html","skin/spritesheet_v6.png"])
     assert(files[key].length && files["sw.js"].includes(key),key);
 mkdirSync("release",{recursive:true});
 let sums="";

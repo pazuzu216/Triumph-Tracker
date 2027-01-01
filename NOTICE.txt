@@ -1,0 +1,3 @@
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved.
+
+Foundation-1 by RoyalCities fine-tunes Stable Audio Open. Triumph Tracker adapts the inference graphs and packages a compressed graph, weight layout and tokenizer delta for local WebGPU execution. Users download the referenced weights separately. The Stability AI attribution applies to the Stability AI materials. See Foundation-LICENSE.md and Stability-Community-License.txt.

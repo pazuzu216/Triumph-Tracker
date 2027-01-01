@@ -27,7 +27,15 @@ Select Cover. Use Get MERT and Get SheetSage2 and load both Q8_0 files. For High
 
 Load the module, open Composer and select Polish from Sounds. Start with one position. Check and lock the suggested instrument roles, then choose Light, Balanced or Creative. Compare A Original and B Improved with the same starting position. Try Groove, Bass line, Expression, Energy and Ending separately before applying a full treatment. Expand the range after checking the result. AI Polish uses the model even when the original song was written by hand.
 
+## Working with patterns
+
+Choose Load ABC to work with your own score. To use YuE2, choose Get model (about 3.81 GB), then Load model. Song creates a new order. Continue appends material after the last pattern. Variation and Rebuild CH use the current position and Source CH. Protect any channels you want to keep. Style chooses TR0 instruments and rhythms. Explicit slots override the bank. Retry if a phrase is incomplete. Audition the result before applying it.
+
+In Cover, choose Lead → Original to lock the transcribed melody or YuE2 to let it vary. Leave the seed empty for a random version or select Random to see it first. Set Versions to 2–100 to create a queue of full takes. Select POS in the Cover bank to hear a section. Listen A/B loops a short comparison. Use seed recalls the settings.
+
 ## Generate SMP
+
+**Powered by Stability AI**. Read the [Foundation terms](Foundation-LICENSE.md), [Community License](Stability-Community-License.txt) and [notice](NOTICE.txt) before use.
 
 Choose Edit Op. → Page 2 → Generate SMP → Download model. The first download retrieves about 2.71 GB from Hugging Face. Reserve at least 2.88 GB of local storage plus working space. Resume interrupted downloads from the same browser profile. Local package can open an existing compatible manifest folder. Preview the sound and choose an empty sample slot before committing. Delete model removes the installed package.
 

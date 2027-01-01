@@ -15,7 +15,7 @@ export default defineConfig({
         writeBundle({dir}, bundle) {
             mkdirSync(dir + "/skin", {recursive: true});
             const assets = ["skin/spritemap_v6.json", "skin/spritesheet_v6.png",
-                "favicon.ico", "iconmaskable.png", "icon48.png", "icon192.png", "icon512.png", "ASSETS.md", "THIRD-PARTY.md", "license.txt", "yue2-LICENSE.txt",
+                "favicon.ico", "iconmaskable.png", "icon48.png", "icon192.png", "icon512.png", "NOTICE.txt", "Foundation-LICENSE.md", "Stability-Community-License.txt", "ASSETS.md", "THIRD-PARTY.md", "license.txt", "yue2-LICENSE.txt",
                 "onnxruntime-LICENSE.txt", "onnxruntime-NOTICES.txt"];
             for (const path of assets) {
                 copyFileSync(path, dir + "/" + path);

@@ -5,6 +5,10 @@
 - See Help for the bundled audio encoder notices for Mediabunny, FLAC, LAME and FFmpeg. The release includes notices for VT323, Brotli, fflate, lhats, ONNX Runtime, Hugging Face tokenizers and YuE2. See also the source headers of the included utilities.
 - Optional model weights are obtained separately. Consult the respective model cards and terms for YuE2, MERT, SheetSage2, HTDemucs, RoyalCities Foundation and Google T5. No model download is required to edit a MOD.
 
+## Model references
+
+Foundation-1 by RoyalCities uses Stable Audio Open. See NOTICE.txt, Foundation-LICENSE.md and Stability-Community-License.txt. T5-base by Google uses the Apache 2.0 license. The M-A-P models and HTDemucs have their own conditions. See the model links and creator terms in Help → Composer / Cover. Model terms are separate from the editor license.
+
 ## ZIP utilities
 
 

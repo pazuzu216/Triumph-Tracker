@@ -18,18 +18,18 @@ export async function testServer(build="build",previous){
         if (offline) return req.socket.destroy();
         const path=new URL(req.url,"https://localhost").pathname;
         const root=previous&&!version?previous:build;
-        const file=resolve(root,path==="/tracker/"?"index.html":path.slice(9));
-        if (!path.startsWith("/tracker/") || !file.startsWith(resolve(root)+sep) || !existsSync(file)){
+        const file=resolve(root,path==="/Triumph-Tracker/"?"index.html":path.slice("/Triumph-Tracker/".length));
+        if (!path.startsWith("/Triumph-Tracker/") || !file.startsWith(resolve(root)+sep) || !existsSync(file)){
             res.writeHead(404).end();
             return;
         }
         let body=readFileSync(file);
-        if (!previous && path==="/tracker/sw.js" && version) body=body.toString().replace('const cacheName = prefix + "', 'const cacheName = prefix + "'+version+'-');
+        if (!previous && path==="/Triumph-Tracker/sw.js" && version) body=body.toString().replace('const cacheName = prefix + "', 'const cacheName = prefix + "'+version+'-');
         res.writeHead(200,{"Content-Type":mime[extname(file)]||"application/octet-stream","Cache-Control":"no-store"});
         res.end(body);
     });
     await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
-    return {url:"https://127.0.0.1:"+server.address().port+"/tracker/",spki,
+    return {url:"https://127.0.0.1:"+server.address().port+"/Triumph-Tracker/",spki,
         setOffline:value=>{offline=value;},
         upgrade:()=>version++,close:()=>{server.close();server.closeAllConnections();}};
 }

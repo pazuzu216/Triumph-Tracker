@@ -40,6 +40,10 @@ npm run preview
 
 Open [localhost](http://localhost:4174/). For live editing, run `npm start` and open `/dev.html` on the displayed development port. See [Contributing](CONTRIBUTING.md) and [Changes](CHANGELOG.md).
 
+## Optional Foundation sample generation
+
+**Powered by Stability AI** · [RoyalCities Foundation-1](Foundation-LICENSE.md) · [Stability AI Community License](Stability-Community-License.txt) · [Notice](NOTICE.txt)
+
 ## Credits
 
 Based on [BassoonTracker by Steffest](https://github.com/steffest/BassoonTracker/tree/b1ca6f20edd4da93a0dd26ade87812b688233dd5). Triumph adds classic workspaces, DH0, PWA support, musician tools and local composition features. The layout names refer to the original trackers that inspired the interfaces.

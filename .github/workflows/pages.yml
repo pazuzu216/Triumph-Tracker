@@ -23,7 +23,7 @@ jobs:
           grep -E '  Triumph-Tracker-[0-9.]+-server\.zip$' SHA256SUMS.txt | sha256sum -c -
           unzip -q Triumph-Tracker-*-server.zip -d site
           test -s site/index.html && test -s site/sw.js
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
