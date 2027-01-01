@@ -1,0 +1,70 @@
+#classic #sampler {
+    flex:1;min-height:0;display:grid;grid-template-rows:var(--unit) 1fr var(--unit) auto;
+    font-size:clamp(9px,1.15cqw,15px);
+}
+#classic:has(#sampler:not([hidden])) {overflow-y:auto}
+#classic:has(#sampler:not([hidden])) .keys {flex-shrink:0}
+#classic .sample-readouts {display:grid;grid-template-columns:repeat(4,1fr)}
+#classic .sample-readouts span {
+    display:flex;align-items:center;justify-content:space-between;gap:4px;
+    padding:3px 5%;color:#eee;text-shadow:1px 2px #505050;box-shadow:var(--rim);
+}
+#classic .sample-readouts output {
+    display:grid;place-items:center;align-self:stretch;flex:1;text-shadow:none;
+    background:#171746;color:#ffea4c;box-shadow:var(--well);
+}
+#classic .wave-view {position:relative;overflow:hidden;box-shadow:var(--well);background:black;touch-action:none}
+#classic .wave-view canvas {position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;image-rendering:pixelated}
+#classic .loop-band {position:absolute;top:0;height:4px;background:#46ee97;pointer-events:none}
+#classic .marker {
+    position:absolute;z-index:1;width:clamp(23px,3cqw,36px);height:clamp(25px,3cqw,36px);
+    cursor:ew-resize;color:#001c15;background:#46ee97;text-shadow:none;touch-action:none;
+}
+#classic .marker::after {content:"";position:absolute;height:100vh;pointer-events:none;border-left:2px dashed #46ee97}
+#classic #loop-in {top:0}
+#classic #loop-in::after {top:100%;left:0}
+#classic #loop-out {bottom:0;transform:translateX(-100%)}
+#classic #loop-out::after {bottom:100%;right:0}
+#classic .playhead {position:absolute;inset-block:0;width:2px;background:white;pointer-events:none}
+#classic #empty-sample {position:absolute;inset:0;margin:auto;width:15em;height:3em}
+#classic #sample-pan {
+    appearance:none;width:100%;height:100%;background:#525252;box-shadow:var(--well);
+    margin:0;cursor:ew-resize;padding:2px;touch-action:none;
+}
+#classic #sample-pan::-webkit-slider-thumb {
+    appearance:none;background:#aaa;box-shadow:var(--rim);width:var(--thumb);height:calc(var(--unit) - 4px);
+}
+#classic #sample-pan::-moz-range-thumb {
+    background:#aaa;box-shadow:var(--rim);width:var(--thumb);height:calc(var(--unit) - 4px);border:0;border-radius:0;
+}
+#classic .tune-tools {display:grid;grid-column:span 4;grid-template-columns:repeat(5,minmax(0,1fr))}
+#classic .sample-tools {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(var(--unit),1fr)}
+#classic .sample-tools button {min-height:var(--unit);font-size:.80em;white-space:normal;line-height:1.14}
+#classic #sample-lead {display:grid;place-content:center;text-align:center;font-size:.8em;background:#171746;color:#ffea4c;box-shadow:var(--well);line-height:1.2}
+#classic .sample-tools [data-smp=exit] {color:#ffed83}
+@media(max-width:780px){
+    #classic #sampler {font-size:1.52cqw;min-height:240px}
+    #classic .sample-tools {grid-template-columns:repeat(5,1fr);grid-auto-rows:max(var(--unit),30px)}
+}
+@media(max-width:540px){
+    #classic #sampler {font-size:2.22cqw;grid-template-rows:34px 1fr 25px auto;min-height:292px}
+    #classic .sample-readouts span {display:grid;text-align:center;grid-template-columns:1fr;gap:0}
+    #classic .sample-tools {grid-template-columns:repeat(4,1fr);grid-auto-rows:30px}
+    #classic .sample-tools button {font-size:1em}
+}
+@media(max-height:600px){
+    #classic #sampler {min-height:260px}
+}
+
+#classic .sample-readouts {grid-template-columns:repeat(4,1fr) .7fr .85fr .85fr}
+#classic .sample-readouts button {font-size:.9em}
+#classic #pt-pos {min-width:0;padding:0;font:inherit;user-select:text}
+#classic .sample-tools :is(input,select,output:not(#sample-lead)) {
+    font-size:.82em;color:#ffea4c;background:#171746;box-shadow:var(--well);text-align:center;width:100%;
+}
+#classic .sample-tools output {display:grid;place-content:center}
+#classic .sample-readouts button {color:#ffed83}
+@media(max-width:540px){
+    #classic #pt-pos {min-width:0;padding:0;font:inherit;user-select:text}
+#classic .sample-tools :is(input,select,output:not(#sample-lead)) {font-size:1em}
+}

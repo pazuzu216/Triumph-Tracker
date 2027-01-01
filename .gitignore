@@ -1,0 +1,11 @@
+node_modules/
+server/
+build/
+release/
+.evolution/
+.env*
+*.log
+*.zip
+*.gguf
+*.onnx
+*.safetensors

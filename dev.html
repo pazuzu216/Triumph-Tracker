@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        html,body{
+            height: 100%;
+            overflow: hidden;
+        }
+        body{
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+
+        canvas{
+            margin: auto;
+            display: block;
+            cursor: url(./skin/amiga_cursor.png) 1 2, auto;
+        }
+        canvas:focus {
+            outline:none;
+        }
+
+        .message{
+            font-family: sans-serif;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            min-height: 30px;
+            padding: 20px;
+            background-color: rgba(243,33,70,0.5);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        .message a{
+            color: white;
+        }
+
+        .message button{
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+    </style>
+
+    <title>Triumph Tracker 2.0 | Amiga music tracker</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#171746">
+    <link rel="apple-touch-icon" href="./icon192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./icon16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icon32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icon48.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <script>
+        window.versionNumber = '{version}';
+        window.buildNumber = '{build}';
+    </script>
+
+    <!--
+    <script src="hosts/AmiBase/bridge.js" type="module"></script>
+    <script src="hosts/AmiBase/amibase.js" type="module"></script>
+    -->
+
+    <script src="script/src/main.js?v{build}" type="module"></script>
+
+</head>
+<body>
+
+<canvas id="canvas" tabindex='1'></canvas>
+
+</body>
+</html>

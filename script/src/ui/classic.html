@@ -1,0 +1,343 @@
+<div class="console">
+  <section class="registers" aria-label="Song and sample controls">
+    <div data-step="position"><div class="pos"><button data-do="pos" title="Position editor">Pos</button><button data-do="insert" title="Insert position" aria-label="Insert position">I</button><button data-do="remove" title="Delete position" aria-label="Delete position">D</button></div></div>
+    <div data-step="pattern"><span>Pattern</span></div>
+    <div data-step="length"><span>Length</span></div>
+    <div data-step="fine"><span title="Finetune"><span class="wide">Finetune</span><span class="compact">Fine</span></span></div>
+    <div data-step="sample"><span>Sample</span></div>
+    <div data-step="volume"><span>Volume</span></div>
+    <div class="readout"><span>Length</span><output id="bytes"></output><button data-do="wave" aria-label="Edit waveform" title="Edit waveform"><svg width="70%" height="60%" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 8H6L9 3L12 12L16 0L20 16L24 3L28 12L31 6L34 8H40" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+    <div data-step="repeat"><span title="Loop start in bytes">Repeat</span></div>
+    <div data-step="loop"><span title="Loop length in bytes">Replen</span></div>
+  </section>
+  <section class="machine" aria-label="Tracker">
+    <div class="bank">
+      <div class="transport">
+        <button data-do="play">Play</button><button data-do="stop">Stop</button><button data-do="plst" title="Preset list">PLST</button>
+        <button data-do="pattern">Pattern</button><button data-do="new" title="Clear song, samples or both">Clear</button><button data-do="pset">PSET-ED</button>
+        <button data-do="edit">Edit</button><button data-do="editop" title="Edit operations">Edit Op.</button><button data-do="setup" title="Classic settings and MIDI">Setup</button>
+        <button data-do="record" title="Record notes into the looping pattern">Record</button><button data-do="disk"><span class="wide">Disk Op.</span><span class="compact">Disk</span></button><button data-do="sampler">Sampler</button>
+      </div>
+      <div class="badge">
+        <button type="button" class="brand">
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+            <filter id="chrome" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  10 10 10 0 -0.3"/>
+            </filter>
+          </svg><img alt="Triumph"></button>
+        <div class="pair"><button data-do="keys">Keys</button><button data-do="help">Help</button></div>
+      </div>
+    </div>
+    <button class="scope-title" title="Toggle spectrum analyzer">Quadrascope</button>
+    <div class="channels"></div>
+    <div class="plate"><span><span class="wide">Triumph Tracker 2.0</span><span class="compact">TT 2.0</span></span><span id="elapsed" title="Playing time">00:00</span><span id="chip-free" hidden></span><span title="MOD size in bytes">Tune <span id="tune-size"></span></span></div>
+  </section>
+</div>
+<div class="names">
+  <label for="song-title"><b id="key-state" title="Metro, Split, Multi, edit step"></b><span class="wide">Songname</span><span class="compact">Song</span></label><input maxlength="20" aria-label="Song title" id="song-title" spellcheck="false">
+  <button data-do="export" title="Save module">Save</button>
+  <label for="sample-slot"><b id="macro-state"></b><span class="wide">Samplename</span><span class="compact">Sample</span></label><select aria-label="Sample slot" id="sample-slot"></select>
+  <button data-do="load" title="Load sample or MOD">Load</button>
+</div>
+<div class="info">
+  <div data-step="bpm"><span>BPM</span></div>
+  <div class="state"><b id="mode">Idle</b><span id="status"></span></div>
+  <div data-step="speed"><span><span class="wide">Speed</span><span class="compact">Spd</span></span></div>
+  <button data-do="octave">Oct</button><button data-do="save" title="Save sample"><span class="wide">Save SMP</span><span class="compact">SMP</span></button>
+</div>
+<div class="roll" aria-label="Pattern editor">
+ <div class="meters" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<section id="sampler" aria-label="Sample editor" hidden>
+ <div class="sample-readouts">
+  <span>Start <output id="range-start"></output></span>
+  <span>End <output id="range-end"></output></span>
+  <span>Len <output id="range-size"></output></span>
+  <span>Zoom <output id="zoom-factor"></output></span>
+  <button data-smp="bank">Bank</button><button data-smp="capture">Rec SMP</button>
+  <button data-smp="tools">Tools &gt;</button>
+ </div>
+ <div class="wave-view">
+  <canvas aria-label="Sample waveform. Drag to select."></canvas>
+  <div class="loop-band"></div>
+  <button class="marker" id="loop-in" aria-label="Loop start" title="Drag loop start">L</button>
+  <button class="marker" id="loop-out" aria-label="Loop end" title="Drag loop end">R</button>
+  <div class="playhead" hidden></div>
+  <button id="empty-sample" data-do="loadEmpty">Load sample</button>
+ </div>
+ <input id="sample-pan" type="range" min="0" max="0" value="0" aria-label="Scroll through sample">
+ <div class="sample-tools">
+  <button data-smp="play">Play</button><button data-smp="range">Play range</button>
+  <button data-smp="stop">Stop</button><button data-smp="all">All</button>
+  <button data-smp="zoom">Zoom in</button><button data-smp="out">Zoom out</button>
+  <button data-smp="show">Show all</button><button data-smp="loop">Set loop</button>
+  <button data-smp="unloop">Loop off</button>
+  <button data-smp="cut">Cut</button><button data-smp="copy">Copy</button>
+  <button data-smp="paste">Paste</button><button data-smp="trim" title="Keep only the selection">Trim</button>
+  <output id="sample-lead" aria-label="Leading silence at C-2"></output>
+  <button data-smp="silence" title="Remove silent bytes before the first sound or loop">Trim silence</button>
+  <button data-smp="reverse">Reverse</button><button data-smp="normalize">Normalize</button>
+  <button data-smp="undo">Undo</button><button data-smp="redo">Redo</button>
+  <button data-smp="exit">Exit</button>
+ </div>
+ <div class="sample-tools" id="smp-fx" hidden>
+  <div class="tune-tools">
+  <button data-smp="tone">Tune Tone</button>
+  <button data-smp="assist">Tune Assist</button>
+  <select id="ref-hz" aria-label="Reference frequency"><option value="440">A 440</option><option value="130.8128">C 131</option><option value="261.6256">C 262</option><option value="220">A 220</option></select>
+  <button data-smp="audition">Play SMP</button><button data-smp="halt">Stop</button>
+  </div>
+  <select id="pitch-shift" aria-label="Pitch in semitones or target rate in Hz"></select>
+  <button data-smp="resample">Resample</button>
+  <output id="res-size" aria-label="Resampled byte count"></output>
+  <button data-smp="fxundo">Undo</button><button data-smp="fxredo">Redo</button>
+  <button data-smp="main">Back</button>
+  <button data-smp="echo">Short echo</button><button data-smp="mix">Mix</button>
+  <button data-smp="fadein">Fade Up</button><button data-smp="fadeout">Fade Down</button>
+  <button data-smp="boost">Gain 1.5x</button><button data-smp="filter">Filter</button>
+  <button data-smp="crossfade">Blend ends</button>
+  <button data-smp="playfx">Play range</button>
+  <button data-smp="fxall">All</button><button data-smp="seams">Loop / 9xx</button>
+ </div>
+ <div class="sample-tools" id="smp-loop" hidden>
+  <button data-smp="join">Seam</button><button data-smp="listenloop">Play loop</button>
+  <button data-smp="loopstop">Stop</button>
+  <button data-smp="leftminus">L -2</button><button data-smp="leftplus">L +2</button>
+  <button data-smp="rightminus">R -2</button><button data-smp="rightplus">R +2</button>
+  <button data-smp="loopundo">Undo</button><button data-smp="loopredo">Redo</button>
+  <button data-smp="return">Back</button>
+  <button data-smp="use">Set loop</button><button data-smp="blend">Loop fade</button>
+  <button data-smp="prev9">9xx -</button><output id="offset-code"></output>
+  <button data-smp="next9">9xx +</button><output id="offset-byte"></output>
+  <button data-smp="hear9">Play 9xx</button><button data-smp="put9">Set 9xx</button>
+  <button data-smp="full">Show all</button><button data-smp="effects">FX</button><button data-smp="finder">Find loop</button>
+ </div>
+ <div class="sample-tools" id="smp-volume" hidden>
+  <button data-smp="display">Play Display</button><button data-smp="visible">Range All</button>
+  <button data-smp="volumeStop">Stop</button><button data-smp="whole">All</button>
+  <output>From %</output><select aria-label="From percent" id="amp-from"></select>
+  <output>To %</output><select aria-label="To percent" id="amp-to"></select>
+  <button data-smp="amplify">Apply Vol</button><button data-smp="volBack">Back</button>
+  <output>Mix A</output><select aria-label="Mix A" id="mix-a"></select>
+  <output>Mix B</output><select aria-label="Mix B" id="mix-b"></select>
+  <output>Dest</output><select aria-label="Destination" id="mix-dest"></select>
+  <button data-smp="combine">Mix A+B</button><button data-smp="volUndo">Undo</button>
+  <button data-smp="volRedo">Redo</button><button data-smp="volExit">Exit</button>
+ </div>
+ <div class="sample-tools" id="smp-pt" hidden>
+  <output>POS hex</output><input id="pt-pos" aria-label="POS hex" maxlength="5" value="0000" spellcheck="false">
+  <button data-smp="cutBeg">CutBeg</button><button data-smp="ptEcho">Echo POS</button>
+  <button data-smp="ptBoost">PT Boost</button><button data-smp="ptFade">PT X-Fade</button>
+  <button data-smp="mixMode" title="H halves, C clips / applies to Mix, PT Echo and Chord">Mix H</button>
+  <button data-smp="ptUndo">Undo</button><button data-smp="ptRedo">Redo</button>
+  <button data-smp="ptBack">Back</button>
+  <button data-smp="ptPlay">Play</button><button data-smp="ptStop">Stop</button>
+  <button data-smp="ptAll">All</button><button data-smp="ptRange">Play range</button>
+  <button data-smp="ptVol">Volume</button><button data-smp="ptFX">FX</button>
+  <button data-smp="posMinus">POS -1</button><button data-smp="posPlus">POS +1</button>
+  <button data-smp="posZero">POS 0</button><button data-smp="ptExit">Exit</button>
+ </div>
+ <div class="sample-tools" id="smp-more" hidden>
+  <button data-smp="tuneNote">Tune Tone</button><select id="tune-note" aria-label="Tune note"></select>
+  <output>Vol hex</output><select id="tune-level" aria-label="Tune volume"></select>
+  <button data-smp="ptUp">Upsample</button><button data-smp="ptDown">Downsample</button>
+  <button data-smp="beg">BEG</button><button data-smp="end">END</button>
+  <button data-smp="moreUndo">Undo</button><button data-smp="moreRedo">Redo</button>
+  <button data-smp="selfMix">Self Mix</button><input id="self-pos" aria-label="Self Mix POS hex" maxlength="5" value="0000">
+  <output>Mod</output><select id="self-mod" aria-label="Self Mix modulation"></select>
+  <button data-smp="selfMode">Mix H</button><button data-smp="morePlay">Play</button>
+  <button data-smp="moreStop">Stop</button><button data-smp="moreBack">POS</button>
+  <button data-smp="moreMain">Main</button><button data-smp="moreExit">Exit</button>
+ </div>
+</section>
+<div class="keys" hidden></div>
+<dialog id="positions" class="operator" aria-label="Position list">
+ <h2>POS &nbsp; / &nbsp; Position list</h2>
+ <div class="pair"><button id="song-tools">Song tools</button><button id="name-tools">Names</button><button id="preset-tools">Presets</button></div>
+ <select id="sequence" size="8" aria-label="Song positions"></select>
+ <div class="pair"><button id="prev-pattern">Pattern −</button><button id="next-pattern">Pattern +</button></div>
+ <div class="pair"><button id="add-position">Insert</button><button id="drop-position">Delete</button></div>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="edit-ops" class="operator" aria-label="Edit operations">
+ <h2>Edit Op. &nbsp; / &nbsp; <span id="edit-target"></span></h2>
+ <div class="edit-body">
+ <div class="operations" id="transpose">
+  <span>Pitch</span><span>Track</span><span>Pattern</span>
+  <span>Note ↑</span><button data-shift="1">+1</button><button data-shift="1">+1</button>
+  <span>Note ↓</span><button data-shift="-1">−1</button><button data-shift="-1">−1</button>
+  <span>Oct ↑</span><button data-shift="12">+12</button><button data-shift="12">+12</button>
+  <span>Oct ↓</span><button data-shift="-12">−12</button><button data-shift="-12">−12</button>
+ </div>
+ <div class="clipboard">
+ <div class="operations">
+  <span></span><span>Track</span><span>Pattern</span>
+  <span>Cut</span><button data-op="cutTrack">Cut</button><button data-op="cutPattern">Cut</button>
+  <span>Copy</span><button data-op="copyTrack">Copy</button><button data-op="copyPattern">Copy</button>
+  <span>Paste</span><button data-op="pasteTrack">Paste</button><button data-op="pastePattern">Paste</button>
+  <span>Clear</span><button data-op="clearTrack">Clear</button><button data-op="clearPattern">Clear</button>
+ </div>
+ <div class="pair"><button data-do="undo">Undo</button><button data-do="redo">Redo</button></div>
+ </div>
+ <div class="preferences">
+ <label>Sample <input id="instrument-name" maxlength="22" spellcheck="false" aria-label="Instrument name"></label>
+ <button id="pt-loops" aria-pressed="false">PT 2.3D loops · Off</button>
+ <div class="pair"><button data-do="stereo" title="Stereo separation">Amiga</button><button id="toggle-vu" title="Cycle level meter position">VU track</button></div>
+ <button id="palette" aria-pressed="false">Colors / Triumph</button>
+ <button id="amiga-keys" aria-pressed="true">Amiga keys / On</button>
+ </div>
+ </div>
+ <form method="dialog"><p role="status" id="edit-result"></p><button>Close</button></form>
+</dialog>
+<dialog id="effects" aria-label="ProTracker effect guide">
+ <h2>ProTracker FX <span id="fx-status" role="status"></span></h2>
+ <div class="fx-nav">
+  <button id="fx-prev" aria-label="Previous effect">−</button>
+  <select id="fx-list" aria-label="Effect"></select>
+  <button id="fx-next" aria-label="Next effect">+</button>
+ </div>
+ <label>Look up code <input id="fx-lookup" maxlength="3" placeholder="447" autocomplete="off" spellcheck="false"></label>
+ <div class="fx-body">
+  <div class="fx-score"><div>PS RW  KEY SM FX </div><div id="fx-pattern"></div></div>
+  <div><div id="fx-value" aria-live="polite"></div><div id="fx-description"></div></div>
+ </div>
+ <div class="pair"><button id="fx-play">With FX</button><button id="fx-plain">Without FX</button><button id="fx-stop">Stop</button></div>
+ <p>Yellow digits show the example command. Enter three digits in the effect column. Dxx uses decimal row numbers.</p>
+ <button id="fx-close">Close</button>
+</dialog>
+<dialog id="classic-help" aria-label="Triumph Tracker help and credits">
+ <h2>Triumph Tracker 2.0</h2>
+ <div class="help-body">
+ <button data-do="demo">Demo</button>
+ <button id="intro-show">About / Intro</button>
+ <button data-do="effects">ProTracker FX guide · Alt+G</button>
+ <p class="credit">Based on <a href="https://github.com/steffest/BassoonTracker" target="_blank" rel="noopener noreferrer">BassoonTracker</a> by Steffest</p>
+ <details id="composer-help">
+  <summary>Composer / Cover &amp; model credits</summary>
+  <p>Edit Op. / Page 2 / Composer: Load ABC or choose Get model (3.81 GB), then Load model and Generate. YuE2 uses WebGPU on this device. No upload. Song creates a new order. Continue appends from the last pattern. Variation and Rebuild CH use the current position and Source CH. Toggle channels to protect them. Retry changes the arrangement. Style selects TR0 instruments and rhythms. Slot choices override TR0. Retry if the score is incomplete. Listen before Use. Undo restores the previous pattern and samples.</p>
+  <p>Cover accepts a local recording. Choose Get MERT and Get SheetSage2. High also needs Get HTDemucs. Select the downloaded files in Load Models. Standard uses only the two Q8_0 files. Analyze finds the melody, tempo and chords. Generate builds a four-channel MOD. High can include short isolated drum samples from your recording. Choose TR0 only to exclude them. Listen A/B compares the selected position. YuE2 Arrange also needs the planner.</p>
+  <p><a href="https://huggingface.co/Ghilda/htdemucs-onnx" target="_blank" rel="noopener">HTDemucs</a> by Meta, ONNX export by Ghilda (MIT). <a href="./onnxruntime-LICENSE.txt">ONNX Runtime Web by Microsoft</a> · <a href="./onnxruntime-NOTICES.txt">Third-party notices</a>. YuE2, <a href="https://huggingface.co/m-a-p/MERT-v2-FullSong" target="_blank" rel="noopener">MERT</a> and <a href="https://huggingface.co/m-a-p/SheetSage2" target="_blank" rel="noopener">SheetSage2</a> by M-A-P (CC BY-NC 4.0). WebGPU port based on <a href="./yue2-LICENSE.txt">yue2.cpp (MIT)</a>. <a href="https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE" target="_blank" rel="noopener">Model license and creator terms</a>.</p>
+ </details>
+ <details id="credits">
+  <summary>About / Credits &amp; MIT license</summary>
+  <p>Steffest created BassoonTracker, the original tracker behind Triumph’s playback, pattern editing and sample editor.</p>
+  <p>Triumph Tracker builds on <a href="https://github.com/steffest/BassoonTracker/tree/b1ca6f20edd4da93a0dd26ade87812b688233dd5" target="_blank" rel="noopener noreferrer">revision b1ca6f2</a> with a new Classic interface, a local DH0 library and offline support.</p>
+  <p>TR0 uses <a href="./brotli-LICENSE.txt">brotli-dec-wasm</a>. Archive tools use <a href="./fflate-LICENSE.txt">fflate</a> and <a href="./lhats-LICENSE.txt">lhats</a> (<a href="./lhats-NOTICE.txt">notices</a>).</p>
+  <p>TR0: Triumph samples come from the <a href="https://www.triumph.no/productions/music.html" target="_blank" rel="noopener noreferrer">Triumph music collection</a>. Modules by Morten "Clyde" Christiansen, Kim "Cobolt" Berg, Alexander "Hellraiser" Marthinsen, Stian "Mr. Q" Johansen and Klaus "Xerxes" Lunde. Included with permission. The MIT license below covers the software.</p>
+  <pre id="bassoon-license" lang="en"></pre>
+ </details>
+ <details id="audio-credits">
+  <summary>Audio encoder credits &amp; licenses</summary>
+  <p>Audio export uses <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener noreferrer">Mediabunny</a> and its encoder extensions. FLAC uses <a href="https://github.com/xiph/flac" target="_blank" rel="noopener noreferrer">libFLAC</a>, MP3 uses <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener noreferrer">LAME</a> and M4A uses the AAC encoder from <a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg</a>.</p>
+  <pre id="audio-licenses" lang="en"></pre>
+ </details>
+ <details id="audio-latency">
+  <summary>Audio latency</summary>
+  <p>Stop playback, then press Z or Test C-2 to check the selected sample. This test listens inside the audio engine before the channel mixer. It cannot measure speaker delay.</p>
+  <div class="pair"><button id="audio-test">Test C-2</button><button id="audio-reset">Reset stats</button></div>
+  <p id="audio-result" role="status"></p>
+  <p id="audio-timing"></p>
+  <pre id="audio-counts"></pre>
+  <p id="audio-device"></p>
+  <p>Reset, close Help and play normally. Reopen Help to check counts. No start counts note presses the app received without starting a source. Auto releases include focus changes. Late clock counts missed playback deadlines.</p>
+  <p>Wireless devices can add delay beyond the browser estimate. Compare with wired headphones or built-in speakers.</p>
+ </details>
+ <h2>Tracker keys <button id="open-key-map">Key Map</button></h2>
+ <dl>
+  <dt>Tracker UI</dt><dd>Setup selects the screen. Follow tracker UI also changes keys. Lock ProTracker keys keeps your shortcuts. Key Map shows your current profile. Insert opens Edit Op. Use X/C/V there to cut, copy or paste a track. Hold Shift for the pattern.</dd>
+  <dt>NoiseTracker / StarTrekker</dt><dd>With Amiga keys on, Num Decimal cycles Preview, Write and Sample select. StarTrekker adds Poly before Sample select. In Sample select use Shift + Decimal for 08 or hold Num Enter + Decimal for 18. NoiseTracker uses Shift+F1/F2 to transpose this sample in the track, Shift+F6–F9 to mute channels and Delete outside Edit to open Sampler.</dd>
+  <dt>StarTrekker Edit</dt><dd>Enter inserts a blank row in the track and drops the last row. Backspace removes the current row. Ctrl+Z undoes either change. Left or right click Quant to change the edit step.</dd>
+  <dt>ProTracker / Space</dt><dd>Stop or toggle Edit</dd>
+  <dt>Enter / Backspace</dt><dd>Step forward / back outside Edit. Right Ctrl repeats the pattern. Setup / Keyboard Profile selects Triumph for Enter to play.</dd>
+  <dt>Z S X D C / Q 2 W</dt><dd>Play notes / next octave</dd>
+  <dt>Polish MOD</dt><dd>Open Composer / Sounds / Polish after loading a song. Compare A Original and B Improved. Use applies the sound to every occurrence of the selected samples. Edit Op. / Undo restores them.</dd>
+  <dt>F1 / F2 / F3</dt><dd>Choose octave. Enable Setup / 4th octave to enter C-4 through B-4 with F4 or Oct. Imported notes always play. Amiga players may limit the pitch.</dd>
+  <dt>F6–F10</dt><dd>Jump to row 0, 16, 32, 48 or 63. Shift stores the current row.</dd>
+  <dt>Alt Z X C V</dt><dd>Mute or unmute channels 1–4</dd>
+  <dt>Alt D / S / E</dt><dd>Disk Op / Sampler / Edit Op.</dd>
+  <dt>Edit Op.</dt><dd>Transpose track or pattern. Notes outside C-1 to B-3 stay unchanged. Choose VU track, scope or off and Triumph or ProTracker colors.</dd>
+  <dt>Edit Op. &gt; Tools</dt><dd>Keep Last remembers your last 16, 32 or 64 rows on piano keys or MIDI, even while stopped. Leave Edit and Record off. Stop keeps the take. Save Riff keeps it on DH0 with optional samples.</dd>
+  <dt>Riff Library</dt><dd>Mark a block with Ctrl+B or save the current track from the cursor. Auto reuses matching sounds. Mix skips occupied cells. Listen before Use. Undo restores notes and samples together.</dd>
+  <dt>Hot Swap</dt><dd>Choose a sample slot, then compare A and B on a block or pattern. Use replaces that slot throughout the song. Undo in Edit Op.</dd>
+  <dt>Channel Doctor</dt><dd>Scan a pattern or song. A question mark indicates a possible cut. Listen or Solo, then Go To for manual editing.</dd>
+  <dt>Loop Finder</dt><dd>Compare loops within a sample or selection at different pitches. Use sets the loop. Undo in Sampler.</dd>
+  <dt>Fit Rows / Tune Assist</dt><dd>Sampler / Bank. Fit an entire sound or its marked range to a row count at the displayed tempo. Pitch changes with length. Tune Assist measures the selection, loop or sustained tone against A440 and tunes the whole instrument. Result shows estimated pitch after MOD rounding and finetune. Short loops may repeat before resampling. New sample keeps the original.</dd>
+  <dt>Breakbeat</dt><dd>Detect keeps the lead-in before the first attack. Click to add markers and drag to adjust. Z S X D and the upper keys audition slices. 9xx starts at 256-byte boundaries and plays until interrupted. If 9xx cuts an attack, choose Separate for isolated samples and EDx delays. Split SMP installs slices only. Rhythm previews the track from the cursor. Write uses empty cells.</dd>
+  <dt>Loop A-B</dt><dd>POS / Song tools. Set endpoints by position and row. Loop returns to Edit. Changes are heard on the next loop boundary once ready. Space stops. Loop markers are temporary.</dd>
+  <dt>Song Arranger</dt><dd>Select From and To, then insert before a position or append at the end. Copy and Repeat share patterns. Clone makes independent patterns. Move relocates the selection. Check Bxx changes, select a position and Listen before Use.</dd>
+  <dt>Alt+E</dt><dd>Cycle Edit Op., blocks, Keyboard, Chord, Pattern, Macros and Setup. Single is the default. Multi rotates through selected channels. Split assigns sample slots to groups of six semitones. Chord mixes 2-4 notes into a free slot for playback at C-2.</dd>
+  <dt>System</dt><dd>Click Quadrascope for Spectrum. Setup / System saves and loads Triumph config, switches pointer colors, disk light, disk sound and the 320 by 256 layout. Setup / Palette edits RGB colors.</dd>
+  <dt>Right mouse</dt><dd>Hold on a scope for temporary solo. Right-click Play, Pattern or Record to start at the cursor (the Triumph profile swaps Play and Pattern), Disk Op. for Samples, or step arrows for larger changes.</dd>
+  <dt>PLST</dt><dd>POS / Names labels patterns on DH0. PSET-ED adds drawers as ST-01 to ST-FF. PLST filters up to three disks and shows sample sizes. In Disk Op. / Page 2 use DF0: / Add to PLST to copy disk samples, or Sessions / Track / Pattern for raw MOD rows.</dd>
+  <dt>Clear</dt><dd>Clear Song keeps instruments. Clear Samples keeps the notes. Clear All resets both. Undo restores the previous state for each of these commands.</dd>
+  <dt>Sampler Bank</dt><dd>Swap Buffer exchanges audio with the copied range and clears the loop. Modulate varies the read speed. Kill SMP removes an instrument but keeps the notes.</dd>
+  <dt>Multi</dt><dd>Cycle plays selected channels. Custom follows CH to CH routes. When a channel repeats, editing advances by one edit step.</dd>
+  <dt>More &gt;</dt><dd>Open Edit Op. / Page 2 / More for Block, Find, Bank and Song. Loop Block and Step Play audition rows on all four channels from a fresh start. Space stops. Mix to SMP bounces selected channels into a free slot at C-2. Vol Ramp writes Cxx. Rotate wraps rows. Find counts explicit sample numbers.</dd>
+  <dt>Bank</dt><dd>In Sampler, Bank splits samples, swaps slots and generates looped waves. Draw wave enables drawing until Done. Undo strokes in Sampler. Undo bank and pattern changes in Edit Op.</dd>
+  <dt>Song tools</dt><dd>POS shows song time and pattern usage via Song tools. Song Message edits the 31 sample names. Open MOD and Load Pattern assign a new pattern to this position. Import copies referenced samples to free slots.</dd>
+  <dt>Macros</dt><dd>Choose a digit and Store a three-digit effect. Shift + digit stores the row effect. Alt + digit inserts it. With the Triumph profile, use Shift + digit to insert. Read row copies the current effect into the selectors.</dd>
+  <dt>Drum Pad</dt><dd>Keyboard lets you map keypad digits to samples and notes. Press a keypad digit there to audition. Enable Drum Pad to play and record in the pattern.</dd>
+  <dt>Pattern</dt><dd>Expand, shrink or reverse the track, pattern or marked rows. Swap tracks exchanges two channels. Copy FX and Paste FX use full channels.</dd>
+  <dt>Setup</dt><dd>Open Setup from the main screen for MIDI, keyboard and playback settings. Amiga, Phones and Mono control monitoring. Preferences are local. Chip RAM shows the selected budget minus MOD size. The operating system and player also use memory on a real Amiga.</dd>
+  <dt>VU Style</dt><dd>Setup / VU selects track, scope or off. VU Style changes the colors. Original has solid bars. LED has 24 segments. Custom uses five colors from bottom to top, left to right.</dd>
+  <dt>MIDI In</dt><dd>In Setup choose Note or Velocity and a channel. Velocity writes Cxx in Edit. Close Setup and press F1 for middle C at C-2.</dd>
+  <dt>Performance</dt><dd>Keyboard / Performance sets repeat delay and interval (Caps Lock), custom splits and optional MIDI transport (notes 24, 25, 26 for Play, Stop, Record). Enable MIDI in Setup.</dd>
+  <dt>Sample pad</dt><dd>Backslash cycles sample select, play/record and preview. Alt + pad edits pitch. With Drum Pad off, / * - +, 7 8 9 decimal, 4 5 6, 1 2 3 select 01-0E. Shift+0 selects 0F. Enter selects 10. Hold Enter for 11-1F (0 = 1F). 0 alone enables sample 00.</dd>
+  <dt>Row tools</dt><dd>Edit / Row tools recalls a block or clears to track end. Alt+Quote, Alt+= and Alt+- copy FX above unchanged or adjusted. Ctrl+Enter pushes FX, Ctrl+Backspace pulls them. TransDel clears out-of-range notes.</dd>
+  <dt>Sampler PT</dt><dd>Tools / Loop / Vol / PT. Click the waveform or enter a hex byte POS for CutBeg and Echo POS. H halves the mix, C allows clipping. PT Boost adds treble. PT X-Fade mixes with reversed audio.</dd>
+  <dt>Rec SMP</dt><dd>Open Sampler and choose Rec SMP. Set pitch before recording. Stop REC, then Listen and Use SMP to keep the mono take. Back discards it. Recording and MIDI need HTTPS or localhost.</dd>
+  <dt>MOD Doctor</dt><dd>Disk Op. / Page 2 / Check scans the song. Open MOD Doctor and Scan files to inspect one or more MODs. Details shows pattern, row and channel. Report TXT saves the results. Repair copy disables invalid loops and limits sample volume to 64. Review other warnings manually.</dd>
+  <dt>Ctrl+B</dt><dd>Mark start and end in the pattern, or Shift+click the end. Ctrl+C/X copies/cuts. Ctrl+V pastes, Ctrl+J skips occupied cells. Ctrl+H/L transposes up/down. Esc clears the selection.</dd>
+  <dt>Sampler</dt><dd>With Amiga keys enabled, F3 cuts, F4 copies and F5 pastes.</dd>
+  <dt>Amiga keys</dt><dd>On by default. Toggle in Edit Op. Tap right Shift alone to record. Ctrl+Left / Right selects next / previous sample. Alt / Ctrl + F6–F10 plays / records from a bookmark.</dd>
+  <dt>Tab / Shift Tab</dt><dd>Next / previous channel</dd>
+  <dt>Arrows</dt><dd>Move row or column</dd>
+  <dt>0–9 A–F</dt><dd>Sample and effect digits</dd>
+  <dt>Delete</dt><dd>Clear note and sample. Alt clears FX, Shift clears all.</dd>
+  <dt>Shift + Enter / Backspace</dt><dd>Insert / remove preceding row in Edit. Alt applies to all channels. Ctrl + digit sets step where the browser allows. Shift + Left/Right changes position, Alt changes its pattern.</dd>
+  <dt>Ctrl Z / Ctrl Y</dt><dd>Undo / redo. Ctrl+Shift+Z also redoes. Use Cmd on Mac. Edit Op. / History shows up to 1024 steps shared with Sampler. Go To restores the selected step. A new edit discards later redo steps. Loading another song or closing the app clears history.</dd>
+  <dt>Ctrl O / Ctrl S</dt><dd>Open / save module</dd>
+  <dt>Esc</dt><dd>Stop or return to tracker</dd>
+ </dl>
+ <details>
+  <summary>Play the keyboard like a piano</summary>
+  <p>Press Demo, then Stop. Choose sample 03 (Pulse bass) and press F1. Play freely with Edit off. To enter notes, select a note column and turn on Edit.</p>
+  <pre class="piano">  2 3   5 6 7   9 0   =
+ Q W E R T Y U I O P [ ]
+
+  S D   G H J   L ;
+ Z X C V B N M , . /</pre>
+  <p>These are physical key positions with US labels. On a Norwegian keyboard, use Ø for ; and the key to the right of the period for /.</p>
+  <p>Z plays C. Q plays C one octave higher. The shorter rows play the black keys. On a touch screen, tap Keys.</p>
+ </details>
+ <details>
+  <summary>Arrange and record a pattern</summary>
+  <p>Edit Op. → PT 2.3D loops enables E8x smoothing and EFx inversion for four-channel MOD playback and audio export. Off by default. Only temporary loop copies change. Stop and play again to reset them. The FX guide always demonstrates both effects.</p>
+  <p>POS lists the patterns in playback order. Insert adds a new pattern after the selected position. Use Pattern − or + to reuse a pattern. Editing it changes every position that plays it.</p>
+  <p>Edit enters one note at a time. Record loops the current pattern and writes notes as you play. Space stops. Edit Op. copies, pastes or clears the current channel or all four channels in this pattern.</p>
+ </details>
+ <details>
+  <summary>Edit a sample</summary>
+  <p>Open Sampler and drag across the waveform to select audio. Zoom in on a selection or use the mouse wheel. Scroll with the slider. Start, End and Len are hexadecimal byte offsets and lengths.</p>
+  <p>Play uses the sample loop. Play range previews the selection once. Set loop uses the selection. Drag the L and R handles to adjust the loop in two-byte steps.</p>
+  <p>Trim keeps the selection. Cut removes it. Paste replaces the selection or inserts at a click. Reverse and Normalize use the whole sample if nothing is selected. Undo and Redo follow the last edit anywhere in the song.</p>
+  <p>Sampler Tools opens Tune Tone, Resample and FX. Resample changes the whole instrument by semitones or frequency. Effects use the selected range or the full sample. Mix uses copied audio. Loop / 9xx shows the end and start of a loop together with Seam. Set 9xx writes the displayed offset to the current pattern cell. Use pattern Undo for that command.</p>
+  <p>Lead shows initial silence at C-2. Trim silence removes only leading zeroes before the loop. Existing 9xx offsets in the pattern stay unchanged. Use Undo to restore the original.</p>
+  <p>Save SMP opens the sample drawer. Escape or Exit returns to the pattern.</p>
+ </details>
+ <details>
+  <summary>Load and save music</summary>
+  <p>Open Disk Op and choose Modules for a song or Samples for the selected instrument slot. Import opens a file from your device. Export downloads a copy.</p>
+  <p>Disk Op. / TR0: Triumph opens the offline sample library. Choose All types or a disk from TR-01 to TR-15. Counts reflect the musician, module and search filters. Uncertain sounds are in TR-15 Miscellaneous. Search by sample name or ST number. Choose a source below the list to recall its tuning, loop and volume. Listen previews it. Load slot replaces the selected instrument. Copy to DH0 saves your own copy. </p>
+  <p>Disk Op. / Mod Archive searches a local BassoonTracker catalogue by title, artist or numeric Mod Archive ID. Choose a result to preview its first pattern, load it, copy to DH0 or extract samples. Downloads require internet and a four-channel ProTracker MOD. An ID also works outside the catalogue.</p>
+  <p>Save writes to DH0 in this browser. Select a file and press Load to open it again. Use Backup to keep a copy of the whole library.</p>
+  <p>In Samples, use New dir to create a drawer and Add files to import several sounds without replacing your instrument. Find filters this drawer. Use Auto and the arrow keys to audition sounds, Space to listen again and Enter to load. Move transfers a sound to another drawer. Del dir removes an empty drawer.</p>
+  <p>Use Samples from MOD to browse a four-channel MOD on your device, or select a module on DH0 and press Extract. Listen previews the selected sound. Choose a drawer and press Copy to DH0. Your song keeps playing. Done shows the last copy in Samples.</p>
+  <p>In Modules, choose Amiga stereo for full separation or Modern stereo for a narrower mix. Choose WAV or FLAC for lossless 16-bit audio, M4A (AAC) or MP3 for smaller files at 192 kbps. Export downloads one pass of the open song in 44.1 kHz stereo. All four channels are included. Keep Disk Op open until the download starts.</p>
+  <p>For ProTracker 2.3D choose Amiga MOD to download mod.name. Use a module to preserve volume and finetune. When loading an IFF sample, ProTracker uses the filename and sets full volume.</p>
+ </details>
+ <p id="offline" role="status" hidden></p>
+ <button id="install" hidden>Install Triumph</button>
+ </div>
+ <button data-do="close">Close</button>
+</dialog>

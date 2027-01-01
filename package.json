@@ -1,0 +1,36 @@
+{
+  "name": "triumph-tracker",
+  "version": "2.0.0",
+  "description": "Four-channel Amiga MOD tracker and sample editor for the browser",
+  "repository": "https://github.com/pazuzu216/Triumph-Tracker",
+  "author": "Steffest",
+  "license": "MIT",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "build:server": "vite build --outDir server",
+    "preview": "vite preview --outDir server",
+    "test": "node --test --test-concurrency=1 tests/classic.test.mjs tests/pwa.test.mjs tests/rc3-library.mjs tests/musician.test.mjs tests/pt-offset.mjs tests/pt-flow-matrix.mjs",
+    "package": "node tools/package.mjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "vite": "^6.3.6"
+  },
+  "dependencies": {
+    "@fontsource/vt323": "^5.3.1",
+    "@huggingface/tokenizers": "^0.2.0",
+    "@kirinsaninc/lhats": "0.1.0",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@mediabunny/flac-encoder": "1.66.8",
+    "@mediabunny/mp3-encoder": "1.66.8",
+    "brotli-dec-wasm": "2.3.2",
+    "fflate": "0.8.2",
+    "mediabunny": "1.66.8",
+    "onnxruntime-web": "1.31.1"
+  },
+  "contributors": [
+    "Triumph"
+  ]
+}

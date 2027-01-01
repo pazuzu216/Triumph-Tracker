@@ -1,0 +1,261 @@
+#classic dialog h2:has(.page-two) {display:flex;align-items:center;justify-content:space-between}
+#classic #classic-disk .disk-device h2 button.page-two,#classic #edit-ops button.page-two {
+    width:6em;height:1.05em;font:inherit;padding:0 4px;line-height:1;
+}
+#classic #classic-tools .tool-screen {display:flex;flex-direction:column;gap:5px;height:100%;background:var(--metal)}
+#classic #classic-tools nav,#classic #classic-tools section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#classic #classic-tools nav {grid-template-columns:repeat(3,1fr)}
+#classic #classic-tools nav:empty {display:none}
+#classic #classic-tools section {flex:1;grid-auto-rows:minmax(34px,1fr)}
+#classic #classic-tools button {height:100%;min-height:34px;font:inherit;line-height:1}
+#classic #classic-tools label {margin:0;padding:3px 8px;justify-content:space-between;box-shadow:var(--rim)}
+#classic #classic-tools label select {width:45%;padding:3px}
+#classic #classic-tools :is(:where(section)>select,pre,canvas) {grid-column:span 2;grid-row:span 3;margin:0;min-height:0;height:100%;width:100%;overflow:auto;font:inherit;box-shadow:var(--well)}
+#classic #classic-tools pre {grid-column:1/-1;background:#101021;white-space:pre-wrap;color:#6eff9b;padding:8px}
+#classic #classic-tools .warn {color:#ffbb55}
+#classic #classic-tools canvas {grid-column:1/-1;grid-row:span 2;background:#090921;image-rendering:pixelated}
+#classic #classic-tools meter {grid-column:1/-1;width:100%;height:100%;background:#13132b;box-shadow:var(--well);appearance:none;border:0;border-radius:0;
+    --levels:repeating-linear-gradient(90deg,transparent 0 8px,#13132b 8px 10px),linear-gradient(90deg,#3e4 70%,#ff3 70% 90%,#f43 90%)}
+#classic #classic-tools meter::-webkit-meter-bar {background:transparent;border:0;border-radius:0}
+#classic #classic-tools meter::-webkit-meter-optimum-value {background:var(--levels);background-size:var(--scale,100%) 100%}
+#classic #classic-tools meter::-moz-meter-bar {background:var(--levels);background-size:var(--scale,100%) 100%}
+#classic #classic-tools footer {display:grid;grid-template-columns:1fr 20%}
+#classic #classic-tools p {margin:0;overflow-wrap:anywhere}
+#classic #classic-tools .tool-screen:fullscreen {padding:3vw;font-size:clamp(16px,3vw,40px)}
+@media(min-width:760px) and (max-height:579px){
+    #classic #classic-tools[data-page="Setup"] {width:96%}
+    #classic #classic-tools[data-page="Setup"] section {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:800px) and (min-height:580px){
+    #classic #classic-tools[open] {position:fixed;inset:0 0 auto;margin:0 auto;width:min(100%,138dvh,1280px);
+        height:calc(12.5 * var(--unit));max-height:none;max-width:none;padding:8px;font-size:clamp(17px,2.4dvh,24px)}
+    #classic #classic-tools::backdrop {background:transparent}
+    #classic #classic-tools section {min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(22px,1fr)}
+    #classic #classic-tools[data-page="Macros"] section {grid-template-columns:repeat(20,minmax(0,1fr))}
+    #classic #classic-tools[data-page="Macros"] section>button {grid-column:span 4}
+    #classic #classic-tools[data-page="Macros"] section>label {grid-column:span 5}
+    #classic #classic-tools[data-page="Macros"] section>label~button {grid-column:span 5}
+    #classic #classic-tools[data-page="Macros"] section>label:last-of-type {grid-column:span 10}
+    #classic #classic-tools section:has(canvas) {grid-template-columns:repeat(5,minmax(0,1fr))}
+    #classic #classic-tools section:has(canvas)>select:first-child {grid-column:span 3}
+    #classic #classic-tools section:has(canvas)>select {grid-row:span 2}
+    #classic #classic-tools section:has(canvas)>button:last-child {grid-column:span 2}
+    #classic #classic-tools canvas {contain:size}
+    #classic #classic-tools nav:has(>button:nth-child(4)) {grid-template-columns:repeat(6,1fr)}
+    #classic #classic-tools[data-page="Chord"] section>button:last-child {grid-column:1/-1}
+    #classic #classic-tools button {min-height:26px}
+}
+
+#classic #classic-tools .song-message {grid-column:1/-1;grid-row:span 5;overflow:auto;height:100%;min-height:0;background:#101021}
+#classic #classic-tools .song-message label {color:#ffed83;display:flex;min-height:32px}
+#classic #classic-tools .song-message input {font:inherit;min-width:0}
+#classic #classic-tools[data-page="More"] nav:has(>button) {grid-template-columns:repeat(4,1fr)}
+#classic #classic-tools[data-page="More"] section:has(.song-message) {grid-template-rows:repeat(5,minmax(26px,1fr)) 32px;height:55vh;min-height:0}
+
+
+@media(max-width:799px),(max-height:579px){
+    #classic #classic-tools[data-page="More"] {height:min(95dvh,580px);padding:7px}
+    #classic #classic-tools[data-page="More"] section {min-height:0;overflow:auto}
+    #classic #classic-tools[data-page="More"] pre {max-height:145px}
+    #classic #classic-tools[data-page="More"] .song-message {contain:size}
+}
+@media(min-width:760px) and (max-height:579px){
+    #classic #classic-tools[data-page="More"] {width:96%}
+    #classic #classic-tools[data-page="More"] section {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+#classic #classic-tools :is(.vu-style,.keyboard-profile) {grid-column:span 2}
+#classic #classic-tools :is(.vu-style,.keyboard-profile) select {width:65%}
+#classic #classic-tools .vu-palette {
+    grid-column:span 2;display:flex;align-items:center;gap:4px;padding:2px 6px 12px;box-shadow:var(--well);
+    background:linear-gradient(to right,var(--strip)) bottom / 100% 10px no-repeat,#101021
+}
+#classic #classic-tools .vu-palette input {height:100%;min-height:21px;max-height:42px;padding:0;border:0;cursor:pointer}
+
+#classic #classic-tools[data-page="Setup"] section {grid-auto-flow:row dense;overflow:auto}
+@media(max-width:759px),(max-height:579px){
+    #classic #classic-tools[data-page="Setup"] {padding:6px}
+    #classic #classic-tools[data-page="Setup"] label {gap:2px;padding:2px 5px}
+    #classic #classic-tools[data-page="Setup"] label select {padding:1px;width:50%}
+    #classic #classic-tools[data-page="Setup"] :is(.vu-style,.keyboard-profile) select {width:65%}
+}
+@media(max-width:375px){
+    #classic #classic-tools[data-page="Setup"] {font-size:16px;width:99%}
+}
+@media(min-width:800px) and (min-height:580px){
+    #classic #classic-tools nav:has(>button:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}
+    #classic #classic-tools:is([data-page=Edit],[data-page=Keyboard],[data-page=Chord],[data-page=Extras]) section {overflow:auto}
+}
+#classic #classic-tools label input[type=number]{width:45%;min-width:0;font:inherit;background:#101021;color:#ffea4c}
+#classic #classic-tools label input[type=number]::placeholder{color:#ffea4c}
+#classic #classic-tools label input[type=color]{width:50%;height:80%;min-height:22px}
+
+#classic #classic-tools[data-page="More"] nav:has(button:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr)) 1.65fr}
+#classic #classic-tools section:has(.compose-input){overflow:auto;min-height:0}
+#classic #classic-tools .compose-input {font:inherit;background:#101021;color:#ffed83;box-shadow:var(--well);min-width:0;padding:4px;grid-column:span 2}
+#classic #classic-tools section:has(.compose-input) label select{min-width:0;width:56%}
+@media(max-width:640px){
+ #classic #classic-tools[data-page="More"] nav button{font-size:min(4.2vw,19px)}
+}
+
+#classic #classic-tools label input.compose-input {width:48%;padding:1px 3px}
+#classic #classic-tools label:has([aria-label="Pattern count"]) select {width:23%}
+#classic #classic-tools label input[aria-label="Pattern count"] {width:35%}
+
+#classic #classic-tools section:has(.bank-status){overflow:auto;min-height:0}
+#classic #classic-tools .bank-status{grid-column:1/-1;background:#101021;color:#ffed83;padding:4px;font:inherit;overflow:auto;overflow-wrap:anywhere}
+#classic #classic-tools section select[aria-label="Seed Bank"]{grid-column:1/-1;min-height:92px;background:#101021;color:#6eff9b}
+
+/* Composer has its own pages and a fixed transport above the status line. */
+#classic #classic-tools.composer-open [hidden]{display:none!important}
+#classic #classic-tools.composer-open nav,
+#classic #classic-tools .composer-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#classic #classic-tools.composer-open section{display:block;overflow:auto;min-height:0}
+#classic #classic-tools .composer-page{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(29px,auto);align-content:start}
+#classic #classic-tools .polish-compare{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:0;z-index:1;background:#909090}
+#classic #classic-tools .polish-fields{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+#classic #classic-tools .composer-page.mod-performance label{overflow-wrap:anywhere}
+#classic #classic-tools .mod-performance select:disabled{opacity:.65}
+#classic #classic-tools .composer-page.mod-performance .mod-title{grid-column:1/-1}
+#classic #classic-tools .composer-page.mod-performance details[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#classic #classic-tools .composer-page.mod-performance details summary{grid-column:1/-1}
+#classic #classic-tools .composer-page details{grid-column:1/-1;min-width:0}
+#classic #classic-tools .composer-page summary{padding:6px;cursor:pointer}
+@media(max-width:760px){
+ #classic #classic-tools .polish-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #classic #classic-tools .mod-performance label{flex-direction:column;align-items:stretch;gap:1px}
+ #classic #classic-tools .polish-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #classic #classic-tools .composer-page.mod-performance label :is(input,select){width:100%;flex:auto}
+}
+#classic #classic-tools .composer-page label{display:flex;min-width:0;gap:4px;padding:2px 6px}
+#classic #classic-tools .composer-page label :is(input,select){min-width:0;width:0;flex:1;font:inherit;padding:1px 3px}
+#classic #classic-tools .composer-page select[aria-label=Quick]{flex:0 0 26px}
+#classic #classic-tools .composer-page :is(.style-line,.prompt-line){grid-column:span 2}
+#classic #classic-tools .composer-page .order-list{grid-row:span 6;grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+#classic #classic-tools .composer-page .order-list select{width:100%;height:100%;min-height:112px}
+#classic #classic-tools .composer-bar button.primary{color:#ffed83;background:#19315c;text-shadow:1px 1px #000}
+#classic #classic-tools .composer-bar button{min-height:32px}
+#classic #classic-tools .composer-bar:has(button:first-child[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+#classic #classic-tools .arrange-ab{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#classic #classic-tools .composer-page .mod-title{padding:6px;background:#171746;color:#ffed83;overflow-wrap:anywhere}
+#classic #classic-tools.composer-open footer{min-width:0;grid-template-columns:minmax(0,1fr) 16%}
+#classic #classic-tools.composer-open footer p{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#classic #classic-tools.composer-open footer p.expanded{white-space:normal;max-height:5em;overflow:auto}
+#classic #classic-tools.composer-open progress{width:100%;height:8px;flex:none;accent-color:#52ed8e}
+#classic #classic-tools .bank-view select[aria-label="Seed Bank"]{height:clamp(74px,11dvh,135px);grid-row:auto;min-height:72px;font:inherit}
+#classic #classic-tools .bank-view .bank-status{max-height:3em}
+#classic #classic-tools .bank-view select[aria-label="Show songs"]{width:100%;font:inherit;grid-column:span 2}
+@media(max-width:799px),(max-height:579px){
+ #classic #classic-tools.composer-open .composer-page{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(35px,auto)}
+ #classic #classic-tools.composer-open nav button,#classic #classic-tools .composer-bar button{font-size:clamp(13px,4vw,18px);padding:2px}
+ #classic #classic-tools.composer-open .composer-page label{font-size:clamp(14px,4.2vw,18px);padding:2px 4px}
+ #classic #classic-tools.composer-open .composer-page .order-list{grid-row:span 4}
+}
+
+#classic #classic-tools .composer-model{color:#ffed83;box-shadow:var(--well);background:#101021;display:grid;place-items:center}
+#classic #classic-tools .composer-model.ready{color:#6eff9b}
+#classic #classic-tools.composer-open .composer-page:not(.bank-view){min-height:100%;align-content:stretch}
+#classic #classic-tools.composer-open .composer-page button{min-height:26px}
+#classic #classic-tools.composer-open h2{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 8px;min-height:1.42em}
+#classic #classic-tools.composer-open h2 .composer-cover{width:auto;min-width:6em;height:auto;align-self:stretch;min-height:26px;padding:2px 9px;color:#ffed83;background:#19315c;text-shadow:1px 1px #000}
+#classic #classic-tools .composer-main .composer-model{grid-column:1/-1;padding:3px 6px;text-align:center}
+#classic #classic-tools .composer-channels{display:grid;grid-column:1/-1;grid-template-columns:1fr repeat(4,1.4fr)}
+#classic #classic-tools .composer-channels span{display:grid;place-items:center;box-shadow:var(--rim)}
+#classic #classic-tools .composer-channels button[aria-pressed=true]{background:#19315c;color:#ffed83}
+/* Keep the title and transport in view while the form scrolls. */
+#classic #classic-tools.composer-open .tool-screen>:not(section){flex-shrink:0}
+@media(min-width:760px){
+ #classic #classic-tools.composer-open .composer-main[data-mode="Pattern"] .style-line{grid-column:span 3}
+}
+@media(max-width:759px){
+ #classic #classic-tools .composer-channels{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(35px,auto)}
+ #classic #classic-tools .composer-channels span{grid-column:1/-1}
+ #classic #classic-tools .composer-main:not(.local-mode) .composer-model{grid-column:auto}
+ #classic #classic-tools.composer-open .composer-main[data-mode="Continue"] label:has([aria-label="Continue with"]){grid-column:span 2}
+ #classic #classic-tools.composer-open .composer-main[data-mode="Continue"] label:has([aria-label="Source CH"]){grid-column:2;grid-row:1}
+ #classic #classic-tools.composer-open .composer-main[data-mode="Continue"] label:has([aria-label="Phrases"]){grid-column:span 2}
+}
+/* Never expose half of Edit Op. under a short Composer page. Cover
+   needs a little more space when downloads or comparison are visible. */
+#classic:has(#classic-tools.composer-open[open]) #edit-ops[open]{visibility:hidden}
+@media(min-width:800px) and (min-height:580px){
+ #classic #classic-tools.composer-open[open]:has(.cover-page:not([hidden])){height:auto}
+ #classic #classic-tools.composer-open:has(.cover-page:not([hidden])) .tool-screen{height:auto;min-height:calc(12.5 * var(--unit) - 16px);max-height:calc(100dvh - 24px)}
+ #classic #classic-tools.composer-open:has(.cover-page:not([hidden])) section{flex:1 1 auto}
+}
+@media(max-width:799px),(max-height:579px){
+ #classic #classic-tools.composer-open[open]{width:96vw}
+ #classic #classic-tools.composer-open[open]:has(:is(.composer-main,.cover-page):not([hidden])){height:fit-content;padding:7px}
+ #classic #classic-tools.composer-open:has(:is(.composer-main,.cover-page):not([hidden])) .tool-screen{height:auto;max-height:calc(95dvh - 14px)}
+ #classic #classic-tools.composer-open:has(:is(.composer-main,.cover-page):not([hidden])) section{flex:1 1 auto}
+ #classic #classic-tools.composer-open .composer-page:is(.composer-main,.cover-page){min-height:0;align-content:start}
+}
+#classic #classic-tools .bank-view .bank-status:first-of-type{grid-column:span 2}
+@media(min-width:760px){
+ #classic #classic-tools.composer-open .composer-page{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(27px,auto)}
+ #classic #classic-tools.composer-open .composer-page .prompt-line{grid-column:span 3}
+}
+@media(max-width:759px){
+ #classic #classic-tools .bank-view .bank-status:first-of-type{grid-column:1/-1}
+ #classic #classic-tools.composer-open .composer-page .order-list{min-height:155px}
+}
+
+#classic #classic-tools .composer-page .instrument-mode{grid-column:span 2}
+#classic #classic-tools .bank-view .bank-status:last-child{min-height:22px;padding:1px 4px}
+@media(min-width:760px){
+ #classic #classic-tools .bank-view.composer-page{grid-auto-rows:minmax(22px,auto)}
+}
+
+#classic #classic-tools.composer-open nav{grid-template-columns:1.15fr .92fr .88fr 1fr 1.3fr}
+@media(max-width:380px){
+ #classic #classic-tools.composer-open nav button{font-size:12px;padding:1px}
+}
+@media(min-width:760px) and (max-height:630px){
+ #classic #classic-tools.composer-open .composer-page{grid-auto-rows:minmax(24px,auto)}
+ #classic #classic-tools.composer-open .composer-page label{padding-block:1px}
+}
+
+#classic #classic-tools pre .blocked {color:#ff7373}
+#classic #classic-tools section:has(#doctor-log) {overflow:auto;min-height:0}
+#classic #classic-tools #doctor-log {contain:size;overflow-wrap:anywhere}
+@media(max-width:799px),(max-height:579px){
+    #classic #classic-tools:has(#doctor-log) {height:min(95dvh,620px);padding:7px}
+    #classic #classic-tools section:has(#doctor-log) {grid-template-rows:minmax(110px,1fr);grid-auto-rows:36px}
+    #classic #classic-tools #doctor-log {grid-row:span 1}
+}
+
+#classic #classic-tools .cover-page .cover-downloads{display:flex;grid-column:1/-1;flex-wrap:wrap}
+#classic #classic-tools .cover-page .cover-downloads button{flex:1 1 100px}
+#classic #classic-tools .cover-page .cover-status{
+    grid-column:1/-1;background:#13143b;color:#ffe78d;padding:4px 7px;overflow-wrap:anywhere;
+}
+#classic #classic-tools .cover-page .cover-downloads + .cover-status{color:#84ff9a}
+#classic #classic-tools .cover-page input::placeholder{color:inherit;opacity:.8}
+@media(max-width:759px){
+    #classic #classic-tools .cover-page label{flex-direction:column;align-items:stretch}
+    #classic #classic-tools section:has(.compose-input) .cover-page label :is(input,select){width:100%;flex:auto}
+    #classic #classic-tools .cover-page label:nth-of-type(3){grid-area:1 / 2}
+    #classic #classic-tools .cover-page button.style-line:not(.cover-bank-button){grid-column:span 1}
+}
+
+#classic #classic-tools .cover-bank select[aria-label="Cover Seed Bank"]{
+    grid-column:1/-1;width:100%;min-height:78px;height:11dvh;
+    font:inherit;background:#101021;color:#6eff9b
+}
+#classic #classic-tools .cover-bank .cover-options{grid-column:1/-1;display:flex;flex-wrap:wrap}
+#classic #classic-tools .cover-bank .cover-options select{flex:1 1 104px;min-width:0;font:inherit}
+#classic #classic-tools .cover-bank .cover-options select[aria-label="Bank POS"]{flex-basis:130px}
+#classic #classic-tools .cover-bank .bank-status{white-space:pre-line}
+#classic #classic-tools .cover-bank .bank-status:first-child{max-height:4.2em}
+#classic #classic-tools .cover-bank .bank-status:nth-of-type(2){max-height:2.6em}
+@media(min-width:800px) and (min-height:580px){
+    #classic #classic-tools.composer-open .cover-bank{
+        height:100%;grid-template-rows:auto auto minmax(60px,1fr) auto;grid-auto-rows:minmax(24px,1.48em)
+    }
+    #classic #classic-tools.composer-open .cover-bank select[aria-label="Cover Seed Bank"]{height:100%;min-height:0}
+    #classic #classic-tools.composer-open .cover-bank button{min-height:22px}
+}
+@media(max-width:759px){
+    #classic #classic-tools .cover-bank select[aria-label="Cover Seed Bank"]{height:17dvh}
+    #classic #classic-tools .cover-bank .bank-status:nth-of-type(2){max-height:4.5em}
+}
